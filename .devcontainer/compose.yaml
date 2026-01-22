@@ -1,0 +1,17 @@
+name: "resend-test"
+services:
+  app:
+    container_name: resend-test-app
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+    environment:
+      - CLOUDFLARE_API_TOKEN=${CLOUDFLARE_API_TOKEN}
+      - CLOUDFLARE_ACCOUNT_ID=${CLOUDFLARE_ACCOUNT_ID}
+    ports:
+      - 5173:5173
+      - 8787:8787
+      - 9323:9323
+    volumes:
+      - ../:/home/dev-user/dev
+    tty: true
